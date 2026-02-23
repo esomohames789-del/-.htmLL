@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/DELL/Desktop/projects/learning_nodejs/index.html -->
+<html lang="ar"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>💖ندي💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #1a001a, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 22px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: darkred;
+}
+
+#message {
+    display: none;
+    font-size: 40px;
+    margin-top: 20px;
+    color: pink;
+    text-shadow: 0 0 20px red;
+}
+
+/* قلب الانفجار */
+.explosion {
+    position: absolute;
+    font-size: 20px;
+    pointer-events: none;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: translate(0,0) scale(1); opacity:1; }
+    100% { transform: translate(var(--x), var(--y)) scale(2); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div>
+    <button onclick="showLove()">اضغطي هنا ❤️</button>
+    <div id="message" style="display: block;">حقك عليا علشان مسالتش عليكي الكام يوم الي فاتو 
+                   بس والله انا مقدرتش اكلمك وانت بتحبي اخويا وفي نفس الوقت انا مكنتش قادر اشوفو او اتكلم  معا وانا انا بحبك وانت بتحبي عموما 
+                   كان في كذا حاجه دخله في بعضها فا والله انا متلغبط وجوايا حاجات كتير متلغبطه بس كنت كل الي عارفه ان انا بحبك يا ندي                                                  
+    </div>
+</div>
+
+<script>
+function showLove(){
+    document.getElementById("message").style.display = "block";
+    createExplosion();
+}
+
+function createExplosion(){
+    for(let i=0; i<60; i++){
+        let heart = document.createElement("div");
+        heart.className = "explosion";
+        heart.innerHTML = "❤️";
+
+        heart.style.left = "50vw";
+        heart.style.top = "50vh";
+
+        let x = (Math.random() - 0.5) * 600 + "px";
+        let y = (Math.random() - 0.5) * 600 + "px";
+
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1000);
+    }
+}
+</script>
+
+
+</body></html>
